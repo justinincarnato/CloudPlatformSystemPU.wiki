@@ -69,6 +69,7 @@ This script returns the server name of the passive VMM node. (In our example, we
 
  \\<Prefix>-VMM-0#>\c$\Program Files\Microsoft System Center 2012 R2\Virtual Machine Manager \bin
 6.Make backup copies of the following files in the \bin folder:
+
 Engine.Common.dll
 Utils.dll
 
