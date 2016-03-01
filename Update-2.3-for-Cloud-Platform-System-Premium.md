@@ -137,37 +137,51 @@ Note Because you already have Update 2.0 installed, you can ignore the "Addition
 
 
 # Updates for Windows Server 2012 R2
-•"STATUS_CONNECTION_RESET" error when an application reads a file in Windows Server 2012 R2 or Windows Server 2012 R2 
+"STATUS_CONNECTION_RESET" error when an application reads a file in Windows Server 2012 R2 or Windows Server 2012 R2 
 https://support.microsoft.com/en-us/kb/3076950 
-•MS15-105: Description of the security update for Hyper-V: September 8, 2015
+
+MS15-105: Description of the security update for Hyper-V: September 8, 2015
 https://support.microsoft.com/en-us/kb/3087088
-•MS15-109: Description of the security update for Windows Shell: October 13, 2015
+
+MS15-109: Description of the security update for Windows Shell: October 13, 2015
 https://support.microsoft.com/en- us/kb/3080446
-•Hyper-V host crashes and has errors when you perform a VM live migration in Windows 8.1 and Windows Server 2012 R2
+
+Hyper-V host crashes and has errors when you perform a VM live migration in Windows 8.1 and Windows Server 2012 R2
 https://support.microsoft.com/en- us/kb/3031598
-•Files aren't fully optimized and a deduplication cache lock contention issue occurs in Windows Server 2012 R2 https://support.microsoft.com/en-us/kb/3094197
-•MS15- 115: Description of the security update for Windows: November 10, 2015
+
+Files aren't fully optimized and a deduplication cache lock contention issue occurs in Windows Server 2012 R2 https://support.microsoft.com/en-us/kb/3094197
+
+MS15- 115: Description of the security update for Windows: November 10, 2015
 https://support.microsoft.com/en-us/kb/3097877
-•MS15-128 and MS15-135: Description of the security update for Windows kernel-mode drivers: December 8, 2015
+
+MS15-128 and MS15-135: Description of the security update for Windows kernel-mode drivers: December 8, 2015
 https://support.microsoft.com/en- us/kb/3109094
-•MS15-127: Security update for Microsoft Windows DNS to address remote code execution: December 8, 2015
+
+MS15-127: Security update for Microsoft Windows DNS to address remote code execution: December 8, 2015
 https://support.microsoft.com/en-us/kb/3100465
-•MS15-133: Description of the security update for Windows PGM: December 8, 2015
+
+MS15-133: Description of the security update for Windows PGM: December 8, 2015
 https://support.microsoft.com/en-us/kb/3109103
-•MS15-132: Description of the security update for Windows: December 8, 2015
+
+MS15-132: Description of the security update for Windows: December 8, 2015
 https://support.microsoft.com/en-us/kb/3108347
-•MS15-128: Description of the security update for the .NET Framework 3.5 in Windows 8.1 and Windows Server 2012 R2: December 8, 2015
+
+MS15-128: Description of the security update for the .NET Framework 3.5 in Windows 8.1 and Windows Server 2012 R2: December 8, 2015
 https://support.microsoft.com/en-us/kb/3099864
-•MS15- 132: Description of the security update for Windows: December 8, 2015
+
+MS15- 132: Description of the security update for Windows: December 8, 2015
 https://support.microsoft.com/en-us/kb/3108381
-•MS16-008: Description of the security update for Windows Kernel: January 12, 2016
+
+MS16-008: Description of the security update for Windows Kernel: January 12, 2016
 https://support.microsoft.com/en- us/kb/3121212
-•MS16-007: Description of the security update for Windows: January 12, 2016
+
+MS16-007: Description of the security update for Windows: January 12, 2016
 https://support.microsoft.com/en-us/kb/3110329
-•MS16-007: Description of the security update for Windows: January 12, 2016
+
+MS16-007: Description of the security update for Windows: January 12, 2016
 https://support.microsoft.com/en- us/kb/3121918
-•MS16-005: Description of the security update for Windows kernel-mode drivers: January 12, 2016
+
+MS16-005: Description of the security update for Windows kernel-mode drivers: January 12, 2016
 https://support.microsoft.com/en-us/kb/3124001
 
-Notes•The version of the VMM Service Template in this article is 3.2.8118.0.
-•This package may be also referred to as Build 1601.
+# Note:  The version of the VMM Service Template in this article is 3.2.8118.0.  This package may be also referred to as Build 1601.
