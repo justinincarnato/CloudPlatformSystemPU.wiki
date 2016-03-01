@@ -1,23 +1,23 @@
-Summary
+# Summary
 Update 2.3 for Cloud Platform System (CPS) Premium 1.0 includes critical Windows updates, an additional private hotfix for VMM 2012 R2, and functionality that lets you run a health check before you perform an update. The list of Windows updates is included at the end of this article.
 
 Note There are no driver or firmware updates included in this update package.
 
 
-More information
+# More information
 To install update 2.3 for CPS Premium 1.0, follow these steps. This update procedure assumes that you have already installed Update 2.0. 
 
 
 
 
-Step 1: Prepare the package
+# Step 1: Prepare the package
 Follow steps 1 and 2 in the "Prepare the patching environment" section of the CPS Administrators Guide that was provided by your account team. Because there are no firmware or driver updates, steps 3 and 4 from the CPS Administrators Guide do not apply.
 
 IMPORTANT Do not start the patching process. 
 
 
 
-Step 2: Run a health check, and fix any discovered issues
+# Step 2: Run a health check, and fix any discovered issues
 The Microsoft Patch and Update (P&U) Framework supports new functionality that lets you run a non-invasive, read- only health check. This ensures fundamental stamp health before you run the actual update.
 
 To run the health check, use the -HealthCheckOnly parameter when you invoke the P&U run. 
@@ -37,7 +37,7 @@ Try to fix any discovered issues. (Optimally, you should resolve all critical Op
 
 
 
-Step 3: Install the prerequisite VMM hotfix before you install Update 2.3
+# Step 3: Install the prerequisite VMM hotfix before you install Update 2.3
 Note If you have already installed Update 2.1, you can skip this step.
 
 An issue was introduced in Update Rollup 6 for System Center 2012 R2 Virtual Machine Manager (VMM): as soon as a host goes into legacy mode, it does not come back to eventing mode for 20 days. Therefore, the VM properties are not refreshed, and no events are received from Hyper-V for 20 days. This issue occurs because of a change in UR6 that sets the expiry as 20 days for both eventing mode and legacy mode. The legacy refresher, which should ideally run after 2 minutes, now runs after 20 days. Until then, eventing is disabled.
@@ -109,7 +109,7 @@ e.In Failover Cluster Manager, initiate a failover of the <Prefix>-HA-VMM cluste
 f.Repeat steps A–D on the new passive node.
 
 
-Step 4: Run the P&U update package
+# Step 4: Run the P&U update package
 Follow the procedures in the "Update the computers" section of the CPS Administrators Guide to apply Update 2.1. However, note that starting with Update 2.3, P&U automatically runs a health check as part of the update process. You can control what happens if critical Operations Manager alerts are discovered by changing the value of the –ScomAlertAction parameter.
 
 The –ScomAlertAction parameter has the following possible values:
@@ -136,7 +136,7 @@ To change the –ScomAlertAction option to Prompt or Continue, set the –ScomAl
 Note Because you already have Update 2.0 installed, you can ignore the "Additional prerequisites for Update 2" section in the CPS Administrators Guide. 
 
 
-Updates for Windows Server 2012 R2
+# Updates for Windows Server 2012 R2
 •"STATUS_CONNECTION_RESET" error when an application reads a file in Windows Server 2012 R2 or Windows Server 2012 R2 
 https://support.microsoft.com/en-us/kb/3076950 
 •MS15-105: Description of the security update for Hyper-V: September 8, 2015
