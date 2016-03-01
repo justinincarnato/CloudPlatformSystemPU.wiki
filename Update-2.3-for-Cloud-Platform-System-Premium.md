@@ -184,4 +184,4 @@ https://support.microsoft.com/en- us/kb/3121918
 MS16-005: Description of the security update for Windows kernel-mode drivers: January 12, 2016
 https://support.microsoft.com/en-us/kb/3124001
 
-# Note:  The version of the VMM Service Template in this article is 3.2.8118.0.  This package may be also referred to as Build 1601.
+Note:  The version of the VMM Service Template in this article is 3.2.8118.0.  This package may be also referred to as Build 1601.
