@@ -68,8 +68,9 @@ This script returns the server name of the passive VMM node. (In our example, we
 5.In File Explorer, browse to the following folder on the passive node:
 
  \\<Prefix>-VMM-0#>\c$\Program Files\Microsoft System Center 2012 R2\Virtual Machine Manager \bin
-6.Make backup copies of the following files in the \bin folder:•Engine.Common.dll
-•Utils.dll
+6.Make backup copies of the following files in the \bin folder:
+Engine.Common.dll
+Utils.dll
 
 7.In the VMM console, determine which host (in the management cluster) the passive VMM node is running on.
 8.Open Hyper-V Manager, connect to the management cluster host that you identified in the previous step, and connect to the passive VMM node.
