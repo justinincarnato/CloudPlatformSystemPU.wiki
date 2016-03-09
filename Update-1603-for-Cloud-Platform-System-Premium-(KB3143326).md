@@ -40,7 +40,7 @@ An issue was introduced in Update Rollup 6 for System Center 2012 R2 Virtual Mac
 
 To resolve this issue, you must install the VMM hotfix by using the following instructions.
 
-How to apply the private hotfix for VMM 2012 R2 Note The highly available VMM role (<Prefix>-HA-VMM) clustered role has two nodes: <Prefix>-VMM-01 and <Prefix>-VMM-02. In the instructions, we refer to these as Node1 and Node2. 
+How to apply the private hotfix for VMM 2012 R2 Note The highly available VMM role (<Rack_Prefix>-HA-VMM) clustered role has two nodes: <Prefix>-VMM-01 and <Prefix>-VMM-02. In the instructions, we refer to these as Node1 and Node2. 
 
 1.From the specified location, copy the HostMode_Hotfix.exe file to a folder on a Console VM, such as C:\HostModeHotfix. 2.Double-click the HostMode_Hotfix.exe file, review the EULA, and then click Yes to accept. 
 3.Choose a folder to store the extracted files, such as C:\HostModeHotfix, and then click OK. 
