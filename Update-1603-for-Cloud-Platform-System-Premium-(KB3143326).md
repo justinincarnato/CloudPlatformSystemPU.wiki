@@ -44,8 +44,9 @@ To resolve this issue, you must install the VMM hotfix by using the following in
 
 Note:  The highly available VMM role Rack_Prefix-HA-VMM clustered role has two nodes: Rack_Prefix-VMM-01 and Rack_Prefix-VMM-02. In the instructions, we refer to these as Node1 and Node2. 
 
-1.From the specified location, copy the HostMode_Hotfix.exe file to a folder on a Console VM, such as C:\HostModeHotfix. 2.Double-click the HostMode_Hotfix.exe file, review the EULA, and then click Yes to accept. 
-3.Choose a folder to store the extracted files, such as C:\HostModeHotfix, and then click OK. 
+1.From the specified location, copy the HostMode_Hotfix.exe file to a folder on a Console VM, such as C:\HostModeHotfix.  
+2.Double-click the HostMode_Hotfix.exe file, review the EULA, and then click Yes to accept.   
+3.Choose a folder to store the extracted files, such as C:\HostModeHotfix, and then click OK.   
 4.Determine the passive VMM node. To do this, open a Windows PowerShell ISE session and run the following script, where is your stamp prefix: 
 
     $VmmServerName = "-HA-VMM" $vmmServer = Get-SCVMMServer -ComputerName $VmmServerName $activeNode = $vmmServer.ActiveVMMNode $passiveNodes = @() $vmmServer.FailoverVMMNodes | ForEach- Object { if($.ToLower() -ne $activeNode.ToLower()){ $passiveNodes += $ } } $passiveNodes
