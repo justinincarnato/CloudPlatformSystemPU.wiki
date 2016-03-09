@@ -55,7 +55,7 @@ This script returns the server name of the passive VMM node. (In our example, we
 
 5.In File Explorer, browse to the following folder on the passive node:
 
-\\-VMM-0#>\c$\Program Files\Microsoft System Center 2012 R2\Virtual Machine Manager\bin 
+\\Rack_Prefix-VMM-0#>\c$\Program Files\Microsoft System Center 2012 R2\Virtual Machine Manager\bin 
 
 6.Make backup copies of the following files in the \bin folder:
 
@@ -78,7 +78,7 @@ Note If you're prompted to close the System Center Management Service Host proce
 
 11.On the Console VM, browse to the following folder on the passive node:
 
-\\-VMM-0#>\c$\Program Files\Microsoft System Center 2012 R2\Virtual Machine Manager\bin 
+\\Rack_Prefix-VMM-0#>\c$\Program Files\Microsoft System Center 2012 R2\Virtual Machine Manager\bin 
 
 12.In the \bin folder, replace the following files with the new versions of the files that you extracted from the hotfix package:
 
