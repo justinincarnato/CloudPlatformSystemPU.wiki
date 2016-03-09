@@ -37,12 +37,14 @@ Note:  If the Health Check returns the following, you must stop the DPM backup j
 _Parallel execution to test DPM server readiness for PU has failed with an error: System.Management.Automation.RuntimeException: DPM health check failed on DPM server: DPM-TenantVM-01.domain.com with an exception: DPM Health check failed since there are 28 active DPM agents on DPM _
 _server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM agents and cancel all running jobs._
 
-To disable, run the following at an elevated PS window:   
+To disable, run the following at an elevated PS window:
+   
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
 
     PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Disable
 
-When updating is complete, run the following at an elevated PS window to enable:  
+When updating is complete, run the following at an elevated PS window to enable: 
+ 
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
 
     PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Enable
