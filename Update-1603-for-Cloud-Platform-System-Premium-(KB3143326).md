@@ -32,6 +32,19 @@ Run the following command, where is the folder name that you used for the specif
 
 Try to fix any discovered issues. (Optimally, you should resolve all critical Operations Manager alerts before a P&U run.)
 
+Note:  If the Health Check returns the following, you must stop the DPM backup jobs before updating your stamp.
+
+_Parallel execution to test DPM server readiness for PU has failed with an error: System.Management.Automation.RuntimeException: DPM health check failed on DPM server: DPM-TenantVM-01.domain.com with an exception: DPM Health check failed since there are 28 active DPM agents on DPM _
+_server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM agents and cancel all running jobs._
+
+To disable, run the following at an elevated PS window: 
+    PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
+PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Disable
+
+When updating is complete, run the following at an elevated PS window to enable:
+    PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
+PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Enable
+
 # Step 3: Install the prerequisite VMM hotfix before you install Update 1603
 
 Note:  If you have already installed and update requiring the VMM hotfix described below, you can skip this step.
