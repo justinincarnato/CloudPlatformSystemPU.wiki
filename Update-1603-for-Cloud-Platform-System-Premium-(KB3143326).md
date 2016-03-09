@@ -39,11 +39,13 @@ _server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM 
 
 To disable, run the following at an elevated PS window: 
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
-PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Disable
+
+    PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Disable
 
 When updating is complete, run the following at an elevated PS window to enable:
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
-PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Enable
+
+    PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Enable
 
 # Step 3: Install the prerequisite VMM hotfix before you install Update 1603
 
