@@ -51,7 +51,7 @@ When updating is complete, run the following at an elevated PS window to enable:
 
 # Step 3: Install the prerequisite VMM hotfix before you install Update 1603
 
-Note:  If you have already installed and update requiring the VMM hotfix described below, you can skip this step.
+Note:  If you have already installed Update 2.1 or higher requiring the VMM hotfix described below, you can skip this step.  If you are using CPS 1.0 with only Update 2 installed you must complete this step.
 
 An issue was introduced in Update Rollup 6 for System Center 2012 R2 Virtual Machine Manager (VMM): as soon as a host goes into legacy mode, it does not come back to eventing mode for 20 days. Therefore, the VM properties are not refreshed, and no events are received from Hyper-V for 20 days. This issue occurs because of a change in UR6 that sets the expiry as 20 days for both eventing mode and legacy mode. The legacy refresher, which should ideally run after 2 minutes, now runs after 20 days. Until then, eventing is disabled.
 
