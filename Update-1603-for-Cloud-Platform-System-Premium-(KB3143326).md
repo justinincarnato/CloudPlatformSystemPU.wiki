@@ -12,11 +12,11 @@ To install update 2.3 for CPS Premium 1.0, follow these steps. This update proce
 
 Follow steps 1 and 2 in the "Prepare the patching environment" section of the CPS Administrators Guide that was provided by your account team. 
 
-It is important that you do not start the update process. 
+It is important that you do not start the update process, but rather run the Health Check using the steps below.
 
 # Step 2: Run the Patch & Update Health Check and address any discovered issues
 
-The Microsoft Patch and Update (P&U) Framework supports new functionality that lets you run a non-invasive, read-only health check. This ensures fundamental stamp health before you run the actual update.
+The Microsoft Patch and Update (P&U) Framework supports new functionality that lets you run a non-invasive, read-only health check. This ensures known fundamental stamp health before you run the actual update.
 
 To run the health check, use the -HealthCheckOnly parameter when you invoke the P&U run. 
 
@@ -30,23 +30,23 @@ Run the following command, where is the folder name that you used for the specif
 
     \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 –HealthCheckOnly -PUCredential $cred
 
-Try to fix any discovered issues. (Optimally, you should resolve all critical Operations Manager alerts before a P&U run.)
+Address any issues listed in the Health Check output, it is recommended that you resolve all Critical Operations Manager alerts before an update run.
 
-# Step 3:  Ensure there are no active DPM backup jobs running.  
+# Step 3:  Ensure there are no active DPM backup jobs running 
 
-If the Health Check returns the following, you must stop the DPM backup jobs before updating your stamp as this will prevent live migration of guests on the compute cluster hosts.  There is a script in the P&U directory that will allow you to temporarily suspend these jobs, run the update, then re-enable them when the update is complete.  
+If the Health Check returns the following, you must temporarily suspend the DPM backup jobs before updating your stamp as this will prevent live migration of guests on the compute cluster hosts.  Use the DPM.psm1 module in the P&U directory to temporarily suspend these jobs, run the update and then re-enable them when the update is complete.  
 
 Output from the P&U Health Check when detecting this condition:
 
     Parallel execution to test DPM server readiness for PU has failed with an error: System.Management.Automation.RuntimeException: DPM health check failed on DPM server: DPM-TenantVM-01.domain.com with an exception: DPM Health check failed since there are 28 active DPM agents on DPM server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM agents and cancel all running jobs.
 
-To disable, run the following at an elevated PS window:
+To DISABLE, run the following at an elevated PS window:
    
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
 
     PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Disable
 
-When updating is complete, run the following at an elevated PS window to enable: 
+When updating is complete, run the following at an elevated PS window to ENABLE: 
  
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
 
