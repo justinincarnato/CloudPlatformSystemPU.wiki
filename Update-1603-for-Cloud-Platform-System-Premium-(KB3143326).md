@@ -2,7 +2,7 @@
 
 Our new update 1603 for Cloud Platform System (CPS) Premium 1.0 includes critical Windows updates, an additional private hotfix for VMM 2012 R2, and functionality that lets you run a health check before you perform an update. The list of Windows updates is included at the end of this article.
 
-Note There are driver and firmware updates included in this update package.
+Note there are driver and firmware updates included in this update package.
 
 # More information
 
@@ -12,11 +12,11 @@ To install update 2.3 for CPS Premium 1.0, follow these steps. This update proce
 
 Follow steps 1 and 2 in the "Prepare the patching environment" section of the CPS Administrators Guide that was provided by your account team. 
 
-IMPORTANT Do not start the patching process. 
+It is important that you do not start the update process. 
 
-# Step 2: Run a health check, and fix any discovered issues
+# Step 2: Run the Patch & Update Health Check and address any discovered issues
 
-The Microsoft Patch and Update (P&U) Framework supports new functionality that lets you run a non-invasive, read- only health check. This ensures fundamental stamp health before you run the actual update.
+The Microsoft Patch and Update (P&U) Framework supports new functionality that lets you run a non-invasive, read-only health check. This ensures fundamental stamp health before you run the actual update.
 
 To run the health check, use the -HealthCheckOnly parameter when you invoke the P&U run. 
 
@@ -32,10 +32,13 @@ Run the following command, where is the folder name that you used for the specif
 
 Try to fix any discovered issues. (Optimally, you should resolve all critical Operations Manager alerts before a P&U run.)
 
-Note:  If the Health Check returns the following, you must stop the DPM backup jobs before updating your stamp.
+# Step 3:  Ensure there are no active DPM backup jobs running.  
 
-_Parallel execution to test DPM server readiness for PU has failed with an error: System.Management.Automation.RuntimeException: DPM health check failed on DPM server: DPM-TenantVM-01.domain.com with an exception: DPM Health check failed since there are 28 active DPM agents on DPM _
-_server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM agents and cancel all running jobs._
+If the Health Check returns the following, you must stop the DPM backup jobs before updating your stamp as this will prevent live migration of guests on the compute cluster hosts.  There is a script in the P&U directory that will allow you to temporarily suspend these jobs, run the update, then re-enable them when the update is complete.  
+
+Output from the P&U Health Check when detecting this condition:
+
+    Parallel execution to test DPM server readiness for PU has failed with an error: System.Management.Automation.RuntimeException: DPM health check failed on DPM server: DPM-TenantVM-01.domain.com with an exception: DPM Health check failed since there are 28 active DPM agents on DPM server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM agents and cancel all running jobs.
 
 To disable, run the following at an elevated PS window:
    
@@ -49,17 +52,13 @@ When updating is complete, run the following at an elevated PS window to enable:
 
     PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Enable
 
-# Step 3: Install the prerequisite VMM hotfix before you install Update 1603
+# Step 4: Install the prerequisite VMM hotfix before you install Update 1603
 
-Note:  If you have already installed Update 2.1 or higher requiring the VMM hotfix described below, you can skip this step.  If you are using CPS 1.0 with only Update 2 installed you must complete this step.
-
-An issue was introduced in Update Rollup 6 for System Center 2012 R2 Virtual Machine Manager (VMM): as soon as a host goes into legacy mode, it does not come back to eventing mode for 20 days. Therefore, the VM properties are not refreshed, and no events are received from Hyper-V for 20 days. This issue occurs because of a change in UR6 that sets the expiry as 20 days for both eventing mode and legacy mode. The legacy refresher, which should ideally run after 2 minutes, now runs after 20 days. Until then, eventing is disabled.
-
-To resolve this issue, you must install the VMM hotfix by using the following instructions.
+If you have already installed Update 2.1 or higher requiring the VMM hotfix described below, you can skip this step.  If you are using CPS 1.0 with only Update 2 installed you must complete this step.
 
 # How to apply the private hotfix for VMM 2012 R2 
 
-Note:  The highly available VMM role Rack_Prefix-HA-VMM clustered role has two nodes: Rack_Prefix-VMM-01 and Rack_Prefix-VMM-02. In the instructions, we refer to these as Node1 and Node2. 
+The highly available VMM role Rack_Prefix-HA-VMM clustered role has two nodes, Rack_Prefix-VMM-01 and Rack_Prefix-VMM-02. In the instructions, we refer to these as Node1 and Node2. 
 
 1.From the specified location, copy the HostMode_Hotfix.exe file to a folder on a Console VM, such as C:\HostModeHotfix.  
 2.Double-click the HostMode_Hotfix.exe file, review the EULA, and then click Yes to accept.   
