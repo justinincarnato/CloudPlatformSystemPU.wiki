@@ -40,13 +40,15 @@ Output from the P&U Health Check when detecting this condition:
 
     Parallel execution to test DPM server readiness for PU has failed with an error: System.Management.Automation.RuntimeException: DPM health check failed on DPM server: DPM-TenantVM-01.domain.com with an exception: DPM Health check failed since there are 28 active DPM agents on DPM server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM agents and cancel all running jobs.
 
-To DISABLE, run the following at an elevated PS window:
+To DISABLE the DPM backup jobs, run the following at an elevated PS window:
    
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
 
     PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Disable
 
-When updating is complete, run the following at an elevated PS window to ENABLE: 
+If successful, the output will display the following, "VERBOSE: Task 'Disabling backup jobs on server servername.domain.com' has finished successfully."
+
+When the entire updating run is complete, come back to this step and run the following at an elevated PS window to ENABLE the DPM backup jobs: 
  
     PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
 
@@ -78,9 +80,9 @@ This script returns the server name of the passive VMM node. (In our example, we
 * Engine.Common.dll 
 * Utils.dll
 
-7.In the VMM console, determine which host (in the management cluster) the passive VMM node is running on. 
-8.Open Hyper-V Manager, connect to the management cluster host that you identified in the previous step, and connect to the passive VMM node. 
-9.On the VMM node, type powershell to open an elevated Windows PowerShell session, and then run the following commands:
+7.In the VMM console, determine which host (in the management cluster) the passive VMM node is running on.   
+8.Open Hyper-V Manager, connect to the management cluster host that you identified in the previous step, and connect to the passive VMM node.   
+9.On the VMM node, type powershell to open an elevated Windows PowerShell session, and then run the following commands:  
 
     Stop-Service SCVMMService Stop-Service SCVMMAgent 
 
