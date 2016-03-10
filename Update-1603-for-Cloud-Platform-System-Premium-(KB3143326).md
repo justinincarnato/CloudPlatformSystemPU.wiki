@@ -92,7 +92,7 @@ This script returns the server name of the passive VMM node. (In our example, we
 
 Verify that the status of each is Stopped.
 
-Note If you're prompted to close the System Center Management Service Host process, click Ignore. 
+If you're prompted to close the System Center Management Service Host process, click Ignore. 
 
 11.On the Console VM, browse to the following folder on the passive node:
 
@@ -107,21 +107,20 @@ Note If you're prompted to close the System Center Management Service Host proce
 
     Start-Service SCVMMAgent
 
-Note The SCVMMService will not start when the passive VMM server node is not active. The SCVMMService starts only when the node becomes the Active node. This is by design. 
+Note the SCVMMService will not start when the passive VMM server node is not active. The SCVMMService starts only when the node becomes the Active node. This is by design. 
 
-14.In Failover Cluster Manager, initiate a failover. This will make Node1 become the new passive node and Node2 (which has already been updated) become the active node:
-a.Open Failover Cluster Manager, and then connect to the -CL-VMM cluster. 
-b.Click Roles. The Roles pane displays the active node in the Owner Node column. Right-click the active node, point to Move, and then click Select Node. Select the other node, and make sure that the status changes to Running for the new active node. This may take a few seconds. 
+14.In Failover Cluster Manager, initiate a failover. This will make Node1 become the new passive node and Node2 (which has already been updated) become the active node.  
+15.Open Failover Cluster Manager, and then connect to the -CL-VMM cluster.   
+16.Click Roles. The Roles pane displays the active node in the Owner Node column. Right-click the active node, point to Move, and then click Select Node. Select the other node, and make sure that the status changes to Running for the new active node. This may take a few seconds.  
+17.Follow steps 6–13 to update the VMM files on the new passive node (in this example, Node1).   
 
-15.Follow steps 6–13 to update the VMM files on the new passive node (in this example, Node1). 
-
-To revert the patch (if necessary): 
-a.On the passive VMM node, stop the SCVMMService service, and then stop the SCVMMAgent service. 
-b.Replace the files under your Virtual Machine Manager Install directory with your backup files. 
-c.Start the SCVMMAgent service. 
-d.Start the SCVMMService service. 
-e.In Failover Cluster Manager, initiate a failover of the -HA-VMM clustered role. 
-f.Repeat steps A–D on the new passive node.
+To revert the patch (if necessary):  
+1.On the passive VMM node, stop the SCVMMService service, and then stop the SCVMMAgent service.  
+2.Replace the files under your Virtual Machine Manager Install directory with your backup files.  
+3.Start the SCVMMAgent service.   
+4.Start the SCVMMService service.   
+5.In Failover Cluster Manager, initiate a failover of the -HA-VMM clustered role.   
+6.Repeat steps A–D on the new passive node.  
 
 # Step 4: Run the P&U update package
 
@@ -129,11 +128,14 @@ Follow the procedures in the "Update the computers" section of the CPS Administr
 
 The –ScomAlertAction parameter has the following possible values:
 
-Parameter Value: Stop Description: The default behavior for a P&U run. Runs all health checks, and then stops the P&U update run if there are critical Operations Manager alerts.
+Parameter Value: Stop  
+Description: The default behavior for a P&U run. Runs all health checks, and then stops the P&U update run if there are critical Operations Manager alerts.  
 
-Parameter Value: Prompt Description: Runs all health checks. If critical Operations Manager alerts are discovered, asks if you want to continue with the update process.
+Parameter Value: Prompt  
+Description: Runs all health checks. If critical Operations Manager alerts are discovered, asks if you want to continue with the update process.  
 
-Parameter Value: Continue Description: Runs all health checks. Outputs warning information if critical Operations Manager alerts are encountered, but continues with the update process.
+Parameter Value: Continue  
+Description: Runs all health checks. Outputs warning information if critical Operations Manager alerts are encountered, but continues with the update process.  
 
 The Administrators Guide shows the following command to start the P&U run: 
 
