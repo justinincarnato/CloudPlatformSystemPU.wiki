@@ -1,6 +1,6 @@
 # Summary
 
-Our new update 1603 for Cloud Platform System (CPS) Premium 1.0 includes critical Windows updates, an additional private hotfix for VMM 2012 R2, and functionality that lets you run a health check before you perform an update. The list of Windows updates is included at the end of this article.
+Our new update 1603 for Cloud Platform System (CPS) Premium includes updates for Windows Server 2012 R2, System Center 2012 R2 and the Windows Azure Pack in addition to functionality that allows you to run a Health Check on the stamp before you do an update. The list of updates is included at the bottom of the article.
 
 Note there are driver and firmware updates included in this update package.
 
