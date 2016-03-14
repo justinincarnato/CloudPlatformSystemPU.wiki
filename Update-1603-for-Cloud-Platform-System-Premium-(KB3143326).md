@@ -58,7 +58,7 @@ When the entire updating run is complete, come back to this step and run the fol
 
 If you have already installed Update 2.1 or higher requiring the VMM hotfix described below, you can skip this step.  If you are using CPS 1.0 with only Update 2 installed you must complete this step.
 
-# How to apply the private hotfix for VMM 2012 R2 
+## How to apply the private hotfix for VMM 2012 R2 
 
 The highly available VMM role Rack_Prefix-HA-VMM clustered role has two nodes, Rack_Prefix-VMM-01 and Rack_Prefix-VMM-02. In the instructions, we refer to these as Node1 and Node2. 
 
