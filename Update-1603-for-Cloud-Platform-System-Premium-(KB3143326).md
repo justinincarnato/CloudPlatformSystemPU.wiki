@@ -32,12 +32,6 @@ Run the following command, where is the folder name that you used for the specif
 
 Address any issues listed in the Health Check output, it is recommended that you resolve all Critical Operations Manager alerts before an update run.
 
-New:  To run a compliance scan, pass the following:
-
-    \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 -PUCredential $cred -ComplianceScanOnly
-
-The compliance scan output is written to the standard C:\Users\UserName\AppData\Local\Temp\PUProgressDetails.txt file.
-
 # Step 3:  Ensure there are no active DPM backup jobs running 
 
 If the Health Check returns the following, you must temporarily suspend the DPM backup jobs before updating your stamp as this will prevent live migration of guests on the compute cluster hosts.  Use the DPM.psm1 module in the P&U directory to temporarily suspend these jobs, run the update and then re-enable them when the update is complete.  
@@ -154,6 +148,14 @@ To change the –ScomAlertAction option to Prompt or Continue, set the –ScomAl
     \\SU1_InfrastructureShare1\Framework\PatchingUpgrade\Invoke-PURun.ps1 -ScomAlertAction "Continue" -PUCredential $cred
 
 Note Because you already have Update 2.0 installed, you can ignore the "Additional prerequisites for Update 2" section in the CPS Administrators Guide. 
+
+Step 5:  Run an optional Compliance Scan
+
+To run a compliance scan, pass the following flag:
+
+    \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 -PUCredential $cred -ComplianceScanOnly
+
+The compliance scan output is written to the following location where the update package was extracted, for example: <PURoot>\MissingUpdates.json
 
 # Updates for Windows Server 2012 R2
 
