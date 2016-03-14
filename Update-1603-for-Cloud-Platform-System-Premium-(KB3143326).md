@@ -36,6 +36,8 @@ New:  To run a compliance scan, pass the following:
 
     \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 -PUCredential $cred -ComplianceScanOnly
 
+The compliance scan output is written to the standard C:\Users\UserName\AppData\Local\Temp\PUProgressDetails.txt file.
+
 # Step 3:  Ensure there are no active DPM backup jobs running 
 
 If the Health Check returns the following, you must temporarily suspend the DPM backup jobs before updating your stamp as this will prevent live migration of guests on the compute cluster hosts.  Use the DPM.psm1 module in the P&U directory to temporarily suspend these jobs, run the update and then re-enable them when the update is complete.  
