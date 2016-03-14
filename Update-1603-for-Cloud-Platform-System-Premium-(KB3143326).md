@@ -122,7 +122,7 @@ To revert the patch (if necessary):
 5.In Failover Cluster Manager, initiate a failover of the -HA-VMM clustered role.   
 6.Repeat steps A–D on the new passive node.  
 
-# Step 4: Run the P&U update package
+# Step 5: Run the P&U update package
 
 Follow the procedures in the "Update the computers" section of the CPS Administrators Guide to apply Update 1603. However, note that starting with Update 2.3, P&U automatically runs a health check as part of the update process. You can control what happens if critical Operations Manager alerts are discovered by changing the value of the –ScomAlertAction parameter.
 
@@ -149,13 +149,13 @@ To change the –ScomAlertAction option to Prompt or Continue, set the –ScomAl
 
 Note Because you already have Update 2.0 installed, you can ignore the "Additional prerequisites for Update 2" section in the CPS Administrators Guide. 
 
-Step 5:  Run an optional Compliance Scan
+# Step 6:  Run an optional Compliance Scan
 
 To run a compliance scan, pass the following flag:
 
     \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 -PUCredential $cred -ComplianceScanOnly
 
-The compliance scan output is written to the following location where the update package was extracted, for example: <PURoot>\MissingUpdates.json
+The compliance scan output is written to the following location where the update package was extracted, for example: "PURoot"\MissingUpdates.json
 
 # Updates for Windows Server 2012 R2
 
