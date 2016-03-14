@@ -1,6 +1,6 @@
 # Summary
 
-Our new update 1603 for Cloud Platform System (CPS) Premium includes updates for Windows Server 2012 R2, System Center 2012 R2 and the Windows Azure Pack in addition to functionality that allows you to run a Health Check on the stamp before you do an update. The list of updates is included at the bottom of the article.
+Our new update 1603 for Cloud Platform System (CPS) Premium includes updates for Windows Server 2012 R2, System Center 2012 R2 and the Windows Azure Pack in addition to functionality that allows you to run a Health Check on the stamp before you do an update. The list of updates is included at the bottom of the article.  Additionally there is new functionality that will allow you to run a compliance scan to ensure the updates are installed successfully.  
 
 Note there are driver and firmware updates included in this update package.
 
@@ -31,6 +31,10 @@ Run the following command, where is the folder name that you used for the specif
     \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 –HealthCheckOnly -PUCredential $cred
 
 Address any issues listed in the Health Check output, it is recommended that you resolve all Critical Operations Manager alerts before an update run.
+
+New:  To run a compliance scan, pass the following:
+
+    \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 -PUCredential $cred -ComplianceScanOnly
 
 # Step 3:  Ensure there are no active DPM backup jobs running 
 
