@@ -282,6 +282,5 @@ LifeCycle Controller2|R630|2.30.30.30
 PERC H330|R630|25.4.0.0015  
 Toshiba Phoenix M2 MU P/N K41XJ|R630|A3AF  
 Active Fabric Manager (AFM)|Force10|AFM-CPS-2.0.0.0PX  
-SECLI|MD3060e|1.5  
 
 Note: The version of the VMM Service Template in this article is "WILL BE UPDATED SOON"
