@@ -219,6 +219,11 @@ MS16-030: Description of the security update for Windows OLE: March 8, 2016 - ht
 
 MS16-026: Description of the security update for graphic fonts: March 8, 2016 - https://support.microsoft.com/en-us/kb/3140735
 
+# Hardware updates
+Firmware and driver updates have been incorporated in the Microsoft Patch and Update Framework (P&U) for this release. As part of the P&U process, every node is updated to have the most current, tested version of firmware or drivers to help ensure optimal system performance. 
+
+The following is a list of automated firmware updates that are applied as part of CPS 1.0 Update 1603:
+
 Note: The version of the VMM Service Template in this article is UPDATE THIS
 
 ADD SECTION on HW update - refer to admin guide for F5, AFM/Network switch update 
