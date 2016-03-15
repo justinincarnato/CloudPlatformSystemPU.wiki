@@ -268,20 +268,20 @@ The following is a list of automated firmware updates that are applied as part o
 
 Component|Platform|Version
 --- | --- | ---
-LSI 9207-8e (Dell Part # 4G89X)|2.00.78.00  
-LSI 9207-8e (Dell Part # 4G89X)|2.00.78.00  
-LSI 9207-8e (Dell Part # 4G89X)|2.00.78.00  
-BMC|2.62  
-BIOS|1.1.4  
-IDRAC8|2.30.30.30  
-iDRAC7|2.30.30.30  
-iDRAC7|2.30.30.30  
-BIOS|1.5.4  
-iDRAC8|2.30.30.30  
-LifeCycle Controller2|2.30.30.30  
-PERC H330|25.4.0.0015  
-Toshiba Phoenix M2 MU P/N K41XJ|A3AF  
-Active Fabric Manager (AFM)|AFM-CPS-2.0.0.0PX  
-SECLI|1.5  
+LSI 9207-8e (Dell Part # 4G89X)|R620|2.00.78.00  
+LSI 9207-8e (Dell Part # 4G89X)|R620 v2|2.00.78.00  
+LSI 9207-8e (Dell Part # 4G89X)R630|2.00.78.00  
+BMC|C6220 II|2.62  
+BIOS|C6320|1.1.4  
+IDRAC8|C6320|2.30.30.30  
+iDRAC7|R620|2.30.30.30  
+iDRAC7|R620 v2|2.30.30.30  
+BIOS|R630|1.5.4  
+iDRAC8|R630|2.30.30.30  
+LifeCycle Controller2|R630|2.30.30.30  
+PERC H330|R630|25.4.0.0015  
+Toshiba Phoenix M2 MU P/N K41XJ|R630|A3AF  
+Active Fabric Manager (AFM)|Force10|AFM-CPS-2.0.0.0PX  
+SECLI|MD3060e|1.5  
 
 Note: The version of the VMM Service Template in this article is "WILL BE UPDATED SOON"
