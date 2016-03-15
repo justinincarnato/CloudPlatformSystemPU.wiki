@@ -266,8 +266,8 @@ Firmware and driver updates have been incorporated in the Microsoft Patch and Up
 
 The following is a list of automated firmware updates that are applied as part of CPS 1.0 Update 1603:
 
-Component|Version
---- | ---
+Component|Platform|Version
+--- | --- | ---
 LSI 9207-8e (Dell Part # 4G89X)|2.00.78.00  
 LSI 9207-8e (Dell Part # 4G89X)|2.00.78.00  
 LSI 9207-8e (Dell Part # 4G89X)|2.00.78.00  
