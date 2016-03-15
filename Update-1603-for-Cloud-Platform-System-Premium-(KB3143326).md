@@ -222,23 +222,22 @@ MS16-026: Description of the security update for graphic fonts: March 8, 2016 - 
 # Hardware updates
 Firmware and driver updates have been incorporated in the Microsoft Patch and Update Framework (P&U) for this release. As part of the P&U process, every node is updated to have the most current, tested version of firmware or drivers to help ensure optimal system performance. 
 
-The following is a list of automated firmware updates that are applied as part of CPS 1.0 Update 1603:  
-**Component**				**CPS 1603**    
-LSI 9207-8e (Dell Part # 4G89X)		2.00.78.00  
-LSI 9207-8e (Dell Part # 4G89X)		2.00.78.00  
-LSI 9207-8e (Dell Part # 4G89X)		2.00.78.00  
-BMC					2.62  
-BIOS					1.1.4  
-IDRAC8					2.30.30.30  
-iDRAC7					2.30.30.30  
-iDRAC7					2.30.30.30  
-BIOS					1.5.4  
-iDRAC8					2.30.30.30  
-LifeCycle Controller2			2.30.30.30  
-PERC H330				25.4.0.0015  
-Toshiba Phoenix M2 MU P/N K41XJ		A3AF  
-Active Fabric Manager (AFM)		AFM-CPS-2.0.0.0PX  
-SECLI					1.5  
+The following is a list of automated firmware updates that are applied as part of CPS 1.0 Update 1603:      
+* LSI 9207-8e (Dell Part # 4G89X)		2.00.78.00  
+* LSI 9207-8e (Dell Part # 4G89X)		2.00.78.00  
+* LSI 9207-8e (Dell Part # 4G89X)		2.00.78.00  
+* BMC					        2.62  
+* BIOS					        1.1.4  
+* IDRAC8					2.30.30.30  
+* iDRAC7					2.30.30.30  
+* iDRAC7					2.30.30.30  
+* BIOS					        1.5.4  
+* iDRAC8					2.30.30.30  
+* LifeCycle Controller2			        2.30.30.30  
+* PERC H330				        25.4.0.0015  
+* Toshiba Phoenix M2 MU P/N K41XJ		A3AF  
+* Active Fabric Manager (AFM)		        AFM-CPS-2.0.0.0PX  
+* SECLI					        1.5  
 
 
 
