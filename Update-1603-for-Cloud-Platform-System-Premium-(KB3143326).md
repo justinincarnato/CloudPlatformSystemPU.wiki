@@ -219,7 +219,27 @@ MS16-030: Description of the security update for Windows OLE: March 8, 2016 - ht
 
 MS16-026: Description of the security update for graphic fonts: March 8, 2016 - https://support.microsoft.com/en-us/kb/3140735
 
-# Hardware updates
+MS16-019: Description of the security update for the .NET Framework 3.5 in Windows 8.1 and Windows Server 2012 R2: February 9, 2016 - https://support.microsoft.com/en-us/kb/3122651
+
+MS16-019: Description of the security update for the .NET Framework 4.5.2 in Windows 8.1, Windows RT 8.1, and Windows Server 2012 R2: February 9, 2016 - https://support.microsoft.com/en-us/kb/3122654
+
+MS16-012: Description of the security update for Windows PDF Library: February 9, 2016 - https://support.microsoft.com/en-us/kb/3123294
+
+MS16-014: Description of the security update for Windows 8.1 and Windows Server 2012 R2: February 9, 2016 - https://support.microsoft.com/en-us/kb/3126434
+
+MS16-017: Description of the security update for Remote Desktop display driver: February 9, 2016 - https://support.microsoft.com/en-us/kb/3126446
+
+MS16-014: Description of the security update for Windows Vista, Windows Server 2008, Windows 7, Windows Server 2008 R2, Windows Server 2012, Windows 8.1, and Windows Server 2012 R2: February 9, 2016 - https://support.microsoft.com/en-us/kb/3126587
+
+MS16-014: Description of the security update for Windows Vista, Windows Server 2008, Windows 7, Windows Server 2008 R2, Windows Server 2012, Windows 8.1, and Windows Server 2012 R2: February 9, 2016 - https://support.microsoft.com/en-us/kb/3126593
+
+MS16-021: Security update for NPS RADIUS server to address denial of service: February 9, 2016 - https://support.microsoft.com/en-us/kb/3133043
+
+MS16-018: Description of the security update for Windows kernel-mode drivers: February 9, 2016 - https://support.microsoft.com/en-us/kb/3134214
+
+MS16-020: Security update for Active Directory Federation Services to address denial of service: February 9, 2016 - https://support.microsoft.com/en-us/kb/3134222
+
+# Hardware Updates
 Firmware and driver updates have been incorporated in the Microsoft Patch and Update Framework (P&U) for this release. As part of the P&U process, every node is updated to have the most current, tested version of firmware or drivers to help ensure optimal system performance. 
 
 The following is a list of automated firmware updates that are applied as part of CPS 1.0 Update 1603:      
