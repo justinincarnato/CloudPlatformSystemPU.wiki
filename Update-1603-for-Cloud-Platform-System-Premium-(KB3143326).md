@@ -239,6 +239,14 @@ MS16-018: Description of the security update for Windows kernel-mode drivers: Fe
 
 MS16-020: Security update for Active Directory Federation Services to address denial of service: February 9, 2016 - https://support.microsoft.com/en-us/kb/3134222
 
+# Updates for System Center 2012 R2 and the Windows Azure Pack
+
+Update Rollup 9 for System Center 2012 R2 Data Protection Manager - https://support.microsoft.com/en-us/kb/3112306  
+Update Rollup 9 for System Center 2012 R2 Operations Manager - https://support.microsoft.com/en-us/kb/3129774  
+Update Rollup 9 for System Center 2012 R2 Orchestrator - Service Provider Foundation - https://support.microsoft.com/en-us/kb/3133705  
+Update Rollup 9 for System Center 2012 R2 Virtual Machine Manager - https://support.microsoft.com/en-us/kb/3129784  
+Security Update Rollup 9.1 for Windows Azure Pack - https://support.microsoft.com/en-us/kb/3146301  
+
 # Hardware Updates
 Firmware and driver updates have been incorporated in the Microsoft Patch and Update Framework (P&U) for this release. As part of the P&U process, every node is updated to have the most current, tested version of firmware or drivers to help ensure optimal system performance. 
 
