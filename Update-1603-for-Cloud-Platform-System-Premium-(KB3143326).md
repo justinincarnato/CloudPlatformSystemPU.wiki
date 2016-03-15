@@ -270,7 +270,7 @@ Component|Platform|Version
 --- | --- | ---
 LSI 9207-8e (Dell Part # 4G89X)|R620|2.00.78.00  
 LSI 9207-8e (Dell Part # 4G89X)|R620 v2|2.00.78.00  
-LSI 9207-8e (Dell Part # 4G89X)R630|2.00.78.00  
+LSI 9207-8e (Dell Part # 4G89X)|R630|2.00.78.00  
 BMC|C6220 II|2.62  
 BIOS|C6320|1.1.4  
 IDRAC8|C6320|2.30.30.30  
