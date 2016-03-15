@@ -267,14 +267,9 @@ The following is a list of automated firmware updates that are applied as part o
 * Active Fabric Manager (AFM)		        AFM-CPS-2.0.0.0PX  
 * SECLI					        1.5  
 
+Note: The version of the VMM Service Template in this article is "WILL BE UPDATED SOON"
 
 
-
-
-Note: The version of the VMM Service Template in this article is UPDATE THIS
-
-ADD SECTION on HW update - refer to admin guide for F5, AFM/Network switch update 
-Add what FW/DR P&U is updating in 1603 like we did for U2
 
 
 
