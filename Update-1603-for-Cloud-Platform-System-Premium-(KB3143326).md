@@ -191,6 +191,34 @@ MS16-007: Description of the security update for Windows: January 12, 2016 https
 
 MS16-005: Description of the security update for Windows kernel-mode drivers: January 12, 2016 https://support.microsoft.com/en-us/kb/3124001
 
+Hyper-V integration components update for Windows virtual machines that are running on a Windows 10-based host - https://support.microsoft.com/en-us/kb/3063109
+
+Space doesn't regenerate upon reallocation in Windows Server 2012 R2 - https://support.microsoft.com/en-us/kb/3090322 
+
+Site-to-site VPN goes down in Windows 8.1 or Windows Server 2012 R2 - https://support.microsoft.com/en-us/kb/3091402 
+
+System fails back to a host copy instead of an array copy or storages go down after LUN reset in Windows Server 2012 R2 - https://support.microsoft.com/en-us/kb/3121261
+
+All disks in a storage pool can't be brought online in a Windows Server 2012 R2-based cluster - https://support.microsoft.com/en-us/kb/3123538
+
+MS16-035:  Description of the security update for the .NET Framework 3.5 in Windows 8.1, Windows RT 8.1, and Windows Server 2012 R2: March 8, 2016 - https://support.microsoft.com/en-us/kb/3135985
+
+MS16-035: Description of the security update for the .NET Framework 3.5 in Windows 8.1 and Windows Server 2012 R2: March 8, 2016 - https://support.microsoft.com/en-us/kb/3135991
+
+MS16-035: Description of the security update for the .NET Framework 4.5.2 in Windows 8.1, Windows RT 8.1, and Windows Server 2012 R2: March 8, 2016 - https://support.microsoft.com/en-us/kb/3135994
+
+MS16-028: Description of the security update for Windows PDF Library: March 8, 2016 - https://support.microsoft.com/en-us/kb/3137513
+
+MS16-033: Description of the security update for Windows USB mass storage class driver: March 8, 2016 - https://support.microsoft.com/en-us/kb/3139398
+
+MS16-034: Description of the security update for Windows kernel-mode drivers: March 8, 2016 - https://support.microsoft.com/en-us/kb/3139852
+
+MS16-032: Description of the security update for the Windows Secondary Logon Service: March 8, 2016 - https://support.microsoft.com/en-us/kb/3139914
+
+MS16-030: Description of the security update for Windows OLE: March 8, 2016 - https://support.microsoft.com/en-us/kb/3139940
+
+MS16-026: Description of the security update for graphic fonts: March 8, 2016 - https://support.microsoft.com/en-us/kb/3140735
+
 Note: The version of the VMM Service Template in this article is UPDATE THIS
 
 ADD SECTION on HW update - refer to admin guide for F5, AFM/Network switch update 
