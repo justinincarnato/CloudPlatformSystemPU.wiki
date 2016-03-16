@@ -23,15 +23,15 @@ If the package also includes firmware and driver updates, the framework installs
 IMPORTANT: Do NOT install Windows Server, Windows Azure Pack, System Center, and SQL Server updates by using any other method than the P&U framework. You must only install update packages that Microsoft and <OEM NAME HERE> have tested and approved for CPS Standard.  
 
 ## How to check which update package is installed  
-1. To check the version of the update package that is currently installed on the stamp, do the following:  
-On the Console VM, open the DeploymentManifest.xml file at the path:  C:\Program Files\Microsoft Cloud Solutions\DeployDriver\Manifests    
+To check the version of the update package that is currently installed on the stamp, do the following:  
+1. On the Console VM, open the DeploymentManifest.xml file at the path:  C:\Program Files\Microsoft Cloud Solutions\DeployDriver\Manifests    
 2. At the top of the file, look for the following entries:    
 * "Version=": This is the version of the OEM-provided update package.  
 * "MicrosoftVersion=": This is the version of the Microsoft-specific updates that were incorporated into the OEM-provided update package, for example:  "MicrosoftVersion":  "1.0.1601.21000"
-3. The third value (1601 in this example), indicates the year and month of the Microsoft update package.
+* The third value (1601 in this example), indicates the year and month of the Microsoft update package.
 
 ## How to obtain the update packages
-<OEM NAME HERE> releases the approved updates as CPS Standard P&U packages. To see if a new update package is available, see <OEM link>.  
+'OEM name here' releases the approved updates as CPS Standard P&U packages. To see if a new update package is available, see 'OEM link'.  
 
 ## When to run the update package  
 You should run the update package during a scheduled maintenance window when there is low activity. There will be associated downtime for the infrastructure VMs if the package installs updates that require a server restart on the VMs. 
@@ -40,16 +40,15 @@ Because the patch and update mechanism does not target tenant workloads for soft
 Prepare the patching environment
 You must first prepare the environment. To do this, you must verify that you have an account that has the required permissions to run the framework, extract the P&U package to the correct share on the stamp, and verify that Group Policy settings will not block any driver updates (if the package contains firmware/driver updates).  
 
-Step 1: Prepare user account for patching 
-1.	On a computer that has the Active Directory Users and Computers snap-in installed, log on as a domain administrator or as a user who has delegated permissions to the organizational unit (OU) for the CPS Standard stamp.   
-2.	Add the user account that you want to use for patching to the <Prefix>-Setup-Admins group in the OU for the stamp (Parent OU\StampPrefix OU).  
+Step 1: Prepare user account for patching   
+1. On a computer that has the Active Directory Users and Computers snap-in installed, log on as a domain administrator or as a user who has delegated permissions to the organizational unit (OU) for the CPS Standard stamp.   
+2. Add the user account that you want to use for patching to the <Prefix>-Setup-Admins group in the OU for the stamp (Parent OU\StampPrefix OU).  
 
-Step 2: Set up the environment for the P&U update package  
-You must copy the P&U update package to the correct location, and then run a Windows PowerShell script to set up the environment.   
-1.	Download the update package to a location that you can access from the Console VM.  
-2.	Log on to the Console VM using the account that is a member of <Prefix>-Setup-Admins.  
-3.	Browse to the <Prefix>SFS\Share01 share, and create a folder to store the update package, such as PU_#, where # is the number or some other identifier of the specific update package. For example, (where 1603 represents the year/month):
-\\<Prefix>SFS\Share01\PU_1603  
+Step 2: Set up the environment for the P&U update package    
+1. You must copy the P&U update package to the correct location, and then run a Windows PowerShell script to set up the environment.   
+2. Download the update package to a location that you can access from the Console VM.  
+3. Log on to the Console VM using the account that is a member of <Prefix>-Setup-Admins.  
+4. Browse to the <Prefix>SFS\Share01 share, and create a folder to store the update package, such as PU_#, where # is the number or some other identifier of the specific update package. For example, (where 1603 represents the year/month): \\<Prefix>SFS\Share01\PU_1603  
 
 IMPORTANT:  
 •	You must use Share01. To find the name of the Scale-Out File Server (SOFS), in the VMM console, open the Fabric workspace. Expand Storage, and then click File Servers. In the File Servers, File Shares pane, note the name of the file server.  
