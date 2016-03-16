@@ -68,8 +68,8 @@ If either of these policy settings are enabled for the nodes, you must disable t
 ## Update the computers  
 Now that the patching environment is set up, you can start the patching process by running a Windows PowerShell script. This script does the following:  
 1. Runs a health check to perform a basic validation of the rack to be updated.
-2. Orchestrates and installs the updates in the correct order.    
-3. Runs a post-validation test and generates compliance reports.    
+2. Orchestrates and installs the updates in the correct order.
+3. Runs a post-validation test and generates compliance reports.
 
 ## To perform the patching process, do the following:
 
