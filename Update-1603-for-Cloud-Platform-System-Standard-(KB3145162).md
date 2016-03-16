@@ -37,20 +37,18 @@ To check the version of the update package that is currently installed on the st
 You should run the update package during a scheduled maintenance window when there is low activity. There will be associated downtime for the infrastructure VMs if the package installs updates that require a server restart on the VMs. 
 Because the patch and update mechanism does not target tenant workloads for software updates, tenant VMs should not typically experience downtime. However, if an update package contains driver and firmware updates, there may be associated downtime. Check the information that is provided with the update package.  
 
-Prepare the patching environment
+## Prepare the patching environment
 You must first prepare the environment. To do this, you must verify that you have an account that has the required permissions to run the framework, extract the P&U package to the correct share on the stamp, and verify that Group Policy settings will not block any driver updates (if the package contains firmware/driver updates).  
 
 ### Step 1: Prepare user account for patching   
 1. On a computer that has the Active Directory Users and Computers snap-in installed, log on as a domain administrator or as a user who has delegated permissions to the organizational unit (OU) for the CPS Standard stamp.   
-2. Add the user account that you want to use for patching to the <Prefix>-Setup-Admins group in the OU for the stamp (Parent OU\StampPrefix OU).  
+2. Add the user account that you want to use for patching to the 'Prefix'-Setup-Admins group in the OU for the stamp (Parent OU\StampPrefix OU).  
 
 ### Step 2: Set up the environment for the P&U update package    
 1. You must copy the P&U update package to the correct location, and then run a Windows PowerShell script to set up the environment.   
-2. Download the update package to a location that you can access from the Console VM.  
+2. Download the update package to * a location that you can access from the Console VM.  
 3. Log on to the Console VM using the account that is a member of <Prefix>-Setup-Admins.  
-4. Browse to the <Prefix>SFS\Share01 share, and create a folder to store the update package, such as PU_#, where # is the number or some other identifier of the specific update package. For example, (where 1603 represents the year/month): \\<Prefix>SFS\Share01\PU_1603  
-
-IMPORTANT:  
+4. Browse to the 'Prefix'\SFS\Share01 share, and create a folder to store the update package, such as PU_#, where # is the number or some other identifier of the specific update package. For example, (where 1603 represents the year/month): \\'Prefix'\SFS\Share01\PU_1603  
 5. You must use Share01. To find the name of the Scale-Out File Server (SOFS), in the VMM console, open the Fabric workspace. Expand Storage, and then click File Servers. In the File Servers, File Shares pane, note the name of the file server.  
 6. Do not use the same folder name as an existing folder because you want to maintain a history of each patching update.  
 7. Copy the update package to the folder that you created in the previous step.  
@@ -58,23 +56,24 @@ IMPORTANT:
 
 ### Step 3: Ensure that Group Policy does not block the mounting of USB virtual disks  
 If there are firmware and driver updates in the P&U package, make sure that there are no Group Policy settings in place that block the mounting of a USB virtual disk on any of the physical nodes. These settings can block the installation of some drivers.  
+
 As a domain administrator, on a computer that has the Group Policy Management Console (GPMC) installed, check the specified Group Policy settings at the following paths:  
-•	\Computer Configuration\Policies\Administrative Templates\System\Removable Storage Access
+* \Computer Configuration\Policies\Administrative Templates\System\Removable Storage Access  
 Setting: All Removable Storage classes: Deny all access 
-•	\Computer Configuration\Policies\Administrative Templates\System\Device Installation\Device Installation Restrictions
+* \Computer Configuration\Policies\Administrative Templates\System\Device Installation\Device Installation Restrictions  
 Setting: Prevent installation of removable devices  
 
 If either of these policy settings are enabled for the nodes, you must disable the policy setting and wait for three hours before you install firmware and driver updates through the P&U framework.
 
-Update the computers  
+## Update the computers  
 Now that the patching environment is set up, you can start the patching process by running a Windows PowerShell script. This script does the following:  
-1.	Runs a health check to perform a basic validation of the rack to be updated.  
-2.	Orchestrates and installs the updates in the correct order.  
-3.	Runs a post-validation test and generates compliance reports.  
+1. Runs a health check to perform a basic validation of the rack to be updated.
+2. Orchestrates and installs the updates in the correct order.  
+3. Runs a post-validation test and generates compliance reports.  
 
-To perform the patching process, do the following:
+## To perform the patching process, do the following:
 
-Step 1: Run a health check and fix any discovered issues
+### Step 1: Run a health check and fix any discovered issues
 As a best practice, we recommend that you first run a non-invasive, read-only health check. This ensures fundamental stamp health before you run the actual update.
 1.	On the Console VM, make sure that you are logged on as the account that is a member of <Prefix>-Setup-Admins.
 2.	Open an elevated Windows PowerShell session (i.e. run as administrator).
@@ -93,14 +92,14 @@ Import-Module .\PatchingUpgrade\DPM.psm1
 Set-DPMBackupMode -BackupMode Disable -Credential (Get-Credential)
 b.	When prompted, enter the account credentials of the account that you are logged on as.
 
-Step 2: Apply the P&U update package
+### Step 2: Apply the P&U update package
 After you have resolved critical Operations Manager alerts and stopped any running backups, you can apply the update package. When you apply the updates, the P&U framework automatically runs a health check, and then applies the updates based on the behavior of the –ScomAlertAction parameter. The –ScomAlertAction parameter has the following possible values.
 Parameter Value	Description
 Stop	The default behavior for a P&U run (and used when –ScomAlertAction is not specified). Runs all health checks, and then stops the P&U update run if there are critical Operations Manager alerts.
 Prompt	Runs all health checks. If critical Operations Manager alerts are discovered, asks if you want to continue with the update process.
 Continue	Runs all health checks. Outputs warning information if critical Operations Manager alerts are encountered, but continues with the update process.
 
-To apply the update package:
+## To apply the update package:
 1.	On the Console VM, make sure that you are logged on as the account that is a member of <Prefix>-Setup-Admins.
 2.	Open an elevated Windows PowerShell session (i.e. run as administrator).
 3.	To start the patching process by using the default behavior where –ScomAlertAction is set to "Stop", run the following command, where CPSPU Folder Name is the folder name that you used for the specific update package:
