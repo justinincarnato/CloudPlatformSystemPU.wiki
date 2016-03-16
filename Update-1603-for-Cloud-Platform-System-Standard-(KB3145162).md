@@ -40,23 +40,23 @@ Because the patch and update mechanism does not target tenant workloads for soft
 Prepare the patching environment
 You must first prepare the environment. To do this, you must verify that you have an account that has the required permissions to run the framework, extract the P&U package to the correct share on the stamp, and verify that Group Policy settings will not block any driver updates (if the package contains firmware/driver updates).  
 
-Step 1: Prepare user account for patching   
+### Step 1: Prepare user account for patching   
 1. On a computer that has the Active Directory Users and Computers snap-in installed, log on as a domain administrator or as a user who has delegated permissions to the organizational unit (OU) for the CPS Standard stamp.   
 2. Add the user account that you want to use for patching to the <Prefix>-Setup-Admins group in the OU for the stamp (Parent OU\StampPrefix OU).  
 
-Step 2: Set up the environment for the P&U update package    
+### Step 2: Set up the environment for the P&U update package    
 1. You must copy the P&U update package to the correct location, and then run a Windows PowerShell script to set up the environment.   
 2. Download the update package to a location that you can access from the Console VM.  
 3. Log on to the Console VM using the account that is a member of <Prefix>-Setup-Admins.  
 4. Browse to the <Prefix>SFS\Share01 share, and create a folder to store the update package, such as PU_#, where # is the number or some other identifier of the specific update package. For example, (where 1603 represents the year/month): \\<Prefix>SFS\Share01\PU_1603  
 
 IMPORTANT:  
-•	You must use Share01. To find the name of the Scale-Out File Server (SOFS), in the VMM console, open the Fabric workspace. Expand Storage, and then click File Servers. In the File Servers, File Shares pane, note the name of the file server.  
-•	Do not use the same folder name as an existing folder because you want to maintain a history of each patching update.  
-4.	Copy the update package to the folder that you created in the previous step.  
-5.	Unzip the package to the same folder location. To do this, right-click the zipped package, and then click Extract All. In the Extract Compressed (Zipped) Folders dialog box, accept the default location, and click Extract.  
+5. You must use Share01. To find the name of the Scale-Out File Server (SOFS), in the VMM console, open the Fabric workspace. Expand Storage, and then click File Servers. In the File Servers, File Shares pane, note the name of the file server.  
+6. Do not use the same folder name as an existing folder because you want to maintain a history of each patching update.  
+7. Copy the update package to the folder that you created in the previous step.  
+8. Unzip the package to the same folder location. To do this, right-click the zipped package, and then click Extract All. In the Extract Compressed (Zipped) Folders dialog box, accept the default location, and click Extract.  
 
-Step 3: Ensure that Group Policy does not block the mounting of USB virtual disks  
+### Step 3: Ensure that Group Policy does not block the mounting of USB virtual disks  
 If there are firmware and driver updates in the P&U package, make sure that there are no Group Policy settings in place that block the mounting of a USB virtual disk on any of the physical nodes. These settings can block the installation of some drivers.  
 As a domain administrator, on a computer that has the Group Policy Management Console (GPMC) installed, check the specified Group Policy settings at the following paths:  
 •	\Computer Configuration\Policies\Administrative Templates\System\Removable Storage Access
