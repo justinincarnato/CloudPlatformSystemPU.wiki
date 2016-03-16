@@ -146,9 +146,6 @@ Post-update clean up
 After you have verified that patching has completed successfully, we recommend that you remove the account that you used for patching from the <Prefix>-Setup-Admins group. (If this is an active account that you use for CPS Standard administration, make sure it is a member of another group such as <Prefix>-Ops-Admins.)
 IMPORTANT: We recommend that you leave the latest update package in the Share01 share in case diagnostics or debugging is needed. Also, do not remove the artifacts that were created during patching, such as the log files. 
 
-
-# Step 1:
-
 # Known Issues  
 **Issue 1:** KBs fail to install on DPM instances.    
 Cause:  DPM instances may have pending reboot required and antimalware could have been preventing the installation of a patch specific to Active Directory.      
