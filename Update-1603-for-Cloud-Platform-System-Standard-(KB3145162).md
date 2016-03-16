@@ -3,39 +3,37 @@
 Our new update 1603 for Cloud Platform System (CPS) Standard includes updates for Windows Server 2012 R2, System Center 2012 R2 and the Windows Azure Pack in addition to functionality that allows you to run a Health Check on the stamp before you do an update.  The list of updates is included at the bottom of the article.
 
 # More Information
-CPS Standard includes the Patch and Update (P&U) Framework. This framework enables you to easily update the infrastructure components of the CPS Standard stamp with minimal or no disruption to tenant workloads. The framework automates the installation of software, driver, and firmware updates on the physical hosts and the infrastructure VMs.   
+CPS Standard includes the Patch and Update (P&U) Framework. This framework enables you to easily update the infrastructure components of the CPS Standard stamp with minimal or no disruption to tenant workloads. The framework automates the installation of software, driver, and firmware updates on the physical hosts and the infrastructure VMs.     
 
 NOTE: The P&U framework does not update tenant VMs.  
 
 When the P&U framework runs, it does the following:  
-•	Orchestrates the updates so that they are performed in the correct order.   
-•	Automatically puts servers in and out of maintenance mode during servicing.  
-•	Validates components when servicing is complete.      
+* Orchestrates the updates so that they are performed in the correct order.   
+* Automatically puts servers in and out of maintenance mode during servicing.  
+* Validates components when servicing is complete.      
 
 The framework installs approved software updates for the following products on all infrastructure hosts and VMs:   
-•	Windows Server  
-•	Windows Azure Pack  
-•	System Center  
-•	SQL Server  
-•	<OEM software>   
+* Windows Server  
+* Windows Azure Pack  
+* System Center  
+* SQL Server  
 
 If the package also includes firmware and driver updates, the framework installs the approved firmware and driver updates on the physical cluster nodes.  
 
 IMPORTANT: Do NOT install Windows Server, Windows Azure Pack, System Center, and SQL Server updates by using any other method than the P&U framework. You must only install update packages that Microsoft and <OEM NAME HERE> have tested and approved for CPS Standard.  
 
-How to check which update package is installed  
-To check the version of the update package that is currently installed on the stamp, do the following:  
-1.	On the Console VM, open the DeploymentManifest.xml file at the path:
-C:\Program Files\Microsoft Cloud Solutions\DeployDriver\Manifests    
-2.	At the top of the file, look for the following entries:    
-•	"Version=": This is the version of the OEM-provided update package.  
-•	"MicrosoftVersion=": This is the version of the Microsoft-specific updates that were incorporated into the OEM-provided update package, for example:   
-"MicrosoftVersion":  "1.0.1601.21000"
-The third value (1601 in this example), indicates the year and month of the Microsoft update package.
-How to obtain the update packages
+## How to check which update package is installed  
+1. To check the version of the update package that is currently installed on the stamp, do the following:  
+On the Console VM, open the DeploymentManifest.xml file at the path:  C:\Program Files\Microsoft Cloud Solutions\DeployDriver\Manifests    
+2. At the top of the file, look for the following entries:    
+* "Version=": This is the version of the OEM-provided update package.  
+* "MicrosoftVersion=": This is the version of the Microsoft-specific updates that were incorporated into the OEM-provided update package, for example:  "MicrosoftVersion":  "1.0.1601.21000"
+3. The third value (1601 in this example), indicates the year and month of the Microsoft update package.
+
+## How to obtain the update packages
 <OEM NAME HERE> releases the approved updates as CPS Standard P&U packages. To see if a new update package is available, see <OEM link>.  
 
-When to run the update package  
+## When to run the update package  
 You should run the update package during a scheduled maintenance window when there is low activity. There will be associated downtime for the infrastructure VMs if the package installs updates that require a server restart on the VMs. 
 Because the patch and update mechanism does not target tenant workloads for software updates, tenant VMs should not typically experience downtime. However, if an update package contains driver and firmware updates, there may be associated downtime. Check the information that is provided with the update package.  
 
