@@ -281,6 +281,10 @@ iDRAC8|R630|2.30.30.30
 LifeCycle Controller2|R630|2.30.30.30  
 PERC H330|R630|25.4.0.0015  
 Toshiba Phoenix M2 MU P/N K41XJ|R630|A3AF  
-Active Fabric Manager (AFM)|Force10|AFM-CPS-2.0.0.0PX  
+Active Fabric Manager (AFM)|Force10|AFM-CPS-2.0.0.0PX
+Switch|S4810|9.9.0.0
+Switch|S55|8.3.5.6
+Load Balancer|VIPRION 2150|11.5.3 HF2
+Load Balancer|VIPRION 2100|11.5.3 HF2  
 
 Note: The version of the VMM Service Template in this article is "WILL BE UPDATED SOON"
