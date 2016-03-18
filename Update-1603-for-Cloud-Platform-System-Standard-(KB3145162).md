@@ -16,7 +16,7 @@ The P&U Framework installs approved software updates for the following products 
 * System Center  
 * SQL Server  
 
-IMPORTANT: Do NOT install Windows Server, Windows Azure Pack, System Center, or SQL Server updates by using any other method than the P&U Framework. You must only install update packages that Microsoft and OEMs have tested and approved for CPS Standard.  
+It is important that you do not install Windows Server, Windows Azure Pack, System Center, or SQL Server updates by using any other method than the P&U Framework. You must only install update packages that Microsoft and OEMs have tested and approved for CPS Standard.  
 
 ## How to check which update package is installed  
 To check the version of the update package that is currently installed on the stamp, do the following:  
