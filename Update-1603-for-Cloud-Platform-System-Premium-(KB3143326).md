@@ -2,7 +2,7 @@
 
 Our new update 1603 for Cloud Platform System (CPS) Premium includes updates for Windows Server 2012 R2, System Center 2012 R2 and the Windows Azure Pack in addition to functionality that allows you to run a Health Check on the stamp before you do an update. The list of updates is included at the bottom of the article.  Additionally there is new functionality that will allow you to run a compliance scan to ensure the updates are installed successfully.  
 
-Note there are driver and firmware updates included in this update package.
+Note there are driver and firmware updates included in this update package, in addition to configuration updates.
 
 # More information
 
@@ -288,3 +288,8 @@ Load Balancer|VIPRION 2150|11.5.3 HF2
 Load Balancer|VIPRION 2100|11.5.3 HF2  
 
 Note: The version of the VMM Service Template in this article is "WILL BE UPDATED SOON"
+
+## Configuration changes
+Node|Update|
+--- | --- 
+Storage|Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\spaceport\Parameters" -Name ResetInterval -Type DWord -Value 20000; Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\spaceport\Parameters" -Name ResetUnresponsiveTimeout -Type DWord -Value 10000
