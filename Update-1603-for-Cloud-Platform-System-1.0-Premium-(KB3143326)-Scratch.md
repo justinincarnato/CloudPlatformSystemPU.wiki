@@ -287,7 +287,7 @@ Switch|S55|8.3.5.6
 Load Balancer|VIPRION 2150|11.5.3 HF2
 Load Balancer|VIPRION 2100|11.5.3 HF2  
 
-Note the version of the VMM Service Template in this update:  3.2.8217.0 (To confirm)
+Note the version of the VMM Service Template in this update:  3.2.8220.0
 
 ## Configuration changes
 Node|Update|
