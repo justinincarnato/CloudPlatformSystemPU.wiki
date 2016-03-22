@@ -1,6 +1,6 @@
 # Summary
 
-Update 1603 for Cloud Platform System (CPS) Standard includes updates for Windows Server 2012 R2, System Center 2012 R2 and the Windows Azure Pack - in addition to functionality that allows you to run a Health Check on the stamp before you do an update.  The list of updates is included at the bottom of the article.
+Update 1603 for Cloud Platform System (CPS) Standard includes updates for Windows Server 2012 R2, System Center 2012 R2 and Windows Azure Pack - in addition to functionality that allows you to run a Health Check on the stamp before you do an update.  The list of updates is included at the bottom of the article.
 
 # More Information
 CPS Standard includes the Patch and Update (P&U) Framework. This framework enables you to easily update the infrastructure components of the CPS Standard stamp with minimal or no disruption to tenant workloads. The framework automates the installation of software, driver, and firmware updates on the physical hosts and the infrastructure virtual machines.  The P&U Framework does not update tenant virtual machines. 
@@ -75,7 +75,7 @@ Security Update Rollup 9.1 for Windows Azure Pack - https://support.microsoft.co
 Cause: DPM instances may have pending reboot required and antimalware could have been preventing the installation of a patch specific to Active Directory.  
 Resolution: Reboot the DPM instances one at a time.   
 ## Issue 2: Unable to load NewtonSoft.json.dll  
-Cause: When completing the P&U engine unloads loaded modules. During a update run that may have failed, the modules were unloaded causing PowerShell to not attempt to reload the modules.  
+Cause: When completing the P&U engine unloads loaded modules. During an update run that may have failed, the modules were unloaded causing PowerShell to not attempt to reload the modules.  
 Resolution: Start a new PowerShell console.   
 ## Issue 3: Unable to load or find combinedModule.psd1.  
 Cause: While the storage cluster is being updated, the infrastructure share may become unavailable for a brief moment while the share moves from one host to another. The error occurs if P&U tries to access a file on the share.   
