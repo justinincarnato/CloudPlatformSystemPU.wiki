@@ -1,71 +1,28 @@
 # Summary
 
-Our new update 1603 for Cloud Platform System (CPS) 1.0 Premium includes updates for Windows Server 2012 R2, System Center 2012 R2 and the Windows Azure Pack in addition to functionality that allows you to run a Health Check on the stamp before you do an update. The list of updates is included at the bottom of the article.  Additionally there is new functionality that will allow you to run a compliance scan to ensure updates are installed successfully.  
+Update 1603 for Cloud Platform System (CPS) 1.0 Premium includes updates for Windows Server 2012 R2, System Center 2012 R2 and Windows Azure Pack, in addition to functionality that allows you to run a Health Check on the stamp before you do an update. The list of updates is included at the bottom of the article.  Additionally, there is new functionality that will allow you to run a compliance scan to ensure updates are installed successfully.  
 
 Note there are driver and firmware updates included in this update package, in addition to configuration updates.
 
 # More information
 
-To install update 2.3 for CPS Premium 1.0, follow these steps. This update procedure assumes that you have already installed Update 2.0. 
+To install update 1603 for CPS Premium 1.0, follow these steps. This update procedure assumes that you have already installed Update 2.0. 
 
 # Step 1: Prepare the package
 
-Follow steps 1 and 2 in the "Prepare the patching environment" section of the CPS Administrators Guide that was provided by your account team. 
+Follow the steps in the "Prepare the patching environment" section of the CPS Administrators Guide that was provided by your account team. 
 
-It is important that you do not start the update process, but rather run the Health Check using the steps below.
+It is important that you do not start the update process, but rather run the Health Check described in the next step.
 
 # Step 2: Run the Patch & Update Health Check and address any discovered issues
 
-The Microsoft Patch and Update (P&U) Framework supports new functionality that lets you run a non-invasive, read-only health check. This ensures known fundamental stamp health before you run the actual update.
+In the "Update the computers" section of the CPS Premium Administrators Guide, complete "Step 1: Run a health check and fix any discovered issues." This includes new functionality to check for and disable any running backup jobs.
 
-To run the health check, use the -HealthCheckOnly parameter when you invoke the P&U run. 
+**IMPORTANT**: Do not start the update process, but rather run the Health Check, fix any discovered issues, and stop any running backup jobs.
 
-Make sure that you're logged on as the account that you created for patching, such as CPS-Update-Admin. Then, run the following Windows PowerShell command: 
+# Step 3: Install the prerequisite VMM hotfix before you install Update 1603
 
-```
-$cred = Get- Credential (whoami)
-```
-
-When you're prompted, enter the account password.
-
-Run the following command, where is the folder name that you used for the specific update package:
-
-	\\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 –HealthCheckOnly -PUCredential $cred
-
-Address any issues listed in the Health Check output, it is recommended that you resolve all Critical Operations Manager alerts before an update run.
-
-# Step 3:  Ensure there are no active DPM backup jobs running 
-
-If the Health Check returns the following, you must temporarily suspend the DPM backup jobs before updating your stamp as this will prevent live migration of guests on the compute cluster hosts.  Use the DPM.psm1 module in the P&U directory to temporarily suspend these jobs, run the update and then re-enable them when the update is complete.  
-
-Output from the P&U Health Check when detecting this condition:
-
-
-    Parallel execution to test DPM server readiness for PU has failed with an error: System.Management.Automation.RuntimeException: DPM health check failed on DPM server: DPM-TenantVM-01.domain.com with an exception: DPM Health check failed since there are 28 active DPM agents on DPM server:DPM-TenantVM-01.domain.com. Please run Set-DPMBackupMode to disable DPM agents and cancel all running jobs.
-
-To DISABLE the DPM backup jobs, run the following at an elevated PS window:
-
-```
-	PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
-```
-```
-	PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Disable
-```
-
-If successful, the output will display the following, "VERBOSE: Task 'Disabling backup jobs on server servername.domain.com' has finished successfully."
-
-When the entire updating run is complete, come back to this step and run the following at an elevated PS window to ENABLE the DPM backup jobs: 
- 
-```
-	PS C:\Windows\system32> ipmo \\<RackName>\SU1_InfrastructureShare1\KB3143326\Framework\PatchingUpgrade\PatchingUpgrade\dpm.psm1
-```
-```
-	PS C:\Windows\system32> Set-DPMBackupMode -BackupMode Enable
-```
-
-# Step 4: Install the prerequisite VMM hotfix before you install Update 1603
-
-If you have already installed Update 2.1 or higher requiring the VMM hotfix described below, you can skip this step.  If you are using CPS 1.0 with only Update 2 installed you must complete this step.
+**IMPORTANT**: If you have already installed Update 2.1 or higher requiring the VMM hotfix described below, you can skip this step.  If you are using CPS 1.0 with only Update 2 installed you must complete this step.
 
 ## How to apply the private hotfix for VMM 2012 R2 
 
@@ -136,40 +93,31 @@ To revert the patch (if necessary):
 5. In Failover Cluster Manager, initiate a failover of the -HA-VMM clustered role.   
 6. Repeat steps A–D on the new passive node.  
 
-# Step 5: Run the P&U update package
+# Step 4: Run the P&U update package
 
-Follow the procedures in the "Update the computers" section of the CPS Administrators Guide to apply Update 1603. However, note that starting with Update 2.3, P&U automatically runs a health check as part of the update process. You can control what happens if critical Operations Manager alerts are discovered by changing the value of the –ScomAlertAction parameter.
+In the "Update the computers" section of the CPS Administrators Guide, follow "Step 2: Apply the P&U update package" and "Step 3: Post-update clean up" to apply Update 1603. 
 
-The –ScomAlertAction parameter has the following possible values:
+Note that starting with Update 1603, P&U automatically runs a health check as part of the update process. You can control what happens if critical Operations Manager alerts are discovered by changing the value of the –ScomAlertAction parameter. See the Administrators Guide for more details.
 
-	Parameter Value: Stop  
-	Description: The default behavior for a P&U run. Runs all health checks, and then stops the P&U update run if there are critical Operations Manager alerts.  
-	
-	Parameter Value: Prompt  
-	Description: Runs all health checks. If critical Operations Manager alerts are discovered, asks if you want to continue with the update process.  
-	
-	Parameter Value: Continue  
-	Description: Runs all health checks. Outputs warning information if critical Operations Manager alerts are encountered, but continues with the update process.  
+After patching completes, remember to enable DPM agents if you disabled them earlier (as described in the Administrators Guide).
 
-The Administrators Guide shows the following command to start the P&U run: 
-
-    \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework \PatchingUpgrade\Invoke-PURun.ps1 -PUCredential $cred
-
-If you run this command exactly as shown, P&U will run a health check as part of the update process, applying the default behavior, where –ScomAlertAction is set to Stop.
-
-To change the –ScomAlertAction option to Prompt or Continue, set the –ScomAlertAction parameter to the value that you want. For example: 
-
-    \\SU1_InfrastructureShare1\Framework\PatchingUpgrade\Invoke-PURun.ps1 -ScomAlertAction "Continue" -PUCredential $cred
-
-Note Because you already have Update 2.0 installed, you can ignore the "Additional prerequisites for Update 2" section in the CPS Administrators Guide. 
-
-# Step 6:  Run an optional Compliance Scan
+# Step 5:  Run an optional Compliance Scan
 
 To run a compliance scan, pass the following flag:
 
     \\SU1_InfrastructureShare1<CPSPU Folder Name>\Framework\PatchingUpgrade\Invoke-PURun.ps1 -PUCredential $cred -ComplianceScanOnly
 
 The compliance scan output is written to the following location where the update package was extracted, for example: "PURoot"\MissingUpdates.json
+
+# Step 6: Update network switch firmware
+
+**IMPORTANT**: Only customers running CPS Premium with 2014 hardware (S4810 and S55 switches) need to update switch firmware for Update 1603.
+
+To update the network switch firmware, follow the steps in the "Update network switch firmware" section of the CPS Premium Administrators Guide.
+
+# Step 7: Update the F5 load balancer firmware
+
+To update the network switch firmware, follow the steps in the "Update F5 load balancer firmware" section of the CPS Premium Administrators Guide.
 
 # Updates for Windows Server 2012 R2
 
