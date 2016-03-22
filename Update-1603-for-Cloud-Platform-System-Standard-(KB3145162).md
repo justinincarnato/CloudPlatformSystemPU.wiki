@@ -78,7 +78,7 @@ Resolution: Reboot the DPM instances one at a time.
 Cause: When completing the P&U engine unloads loaded modules. During an update run that may have failed, the modules were unloaded causing PowerShell to not attempt to reload the modules.  
 Resolution: Start a new PowerShell console.   
 ## Issue 3: Unable to load or find combinedModule.psd1.  
-Cause: While the storage cluster is being updated, the infrastructure share may become unavailable for a brief moment while the share moves from one host to another. The error occurs if P&U tries to access a file on the share.   
+Cause: While the storage cluster is being updated, the share that you're using for P&U may become unavailable for a brief moment while the share moves from one host to another. The error occurs if P&U tries to access a file on the share.   
 Resolution: Create a share for the P&U package and run P&U from the newly created share.  
 1. Create a folder on the Console virtual machine called "PUShare".  
 2. Right-click the folder and select Properties.   
