@@ -68,7 +68,7 @@ It is important that you do not install Windows Server, Windows Azure Pack, Syst
 - Update Rollup 9 for System Center 2012 R2 Operations Manager - https://support.microsoft.com/en-us/kb/3129774  
 - Update Rollup 9 for System Center 2012 R2 Orchestrator - Service Provider Foundation - https://support.microsoft.com/en-us/kb/3133705  
 - Update Rollup 9 for System Center 2012 R2 Virtual Machine Manager - https://support.microsoft.com/en-us/kb/3129784  
-Security Update Rollup 9.1 for Windows Azure Pack - https://support.microsoft.com/en-us/kb/3146301  
+- Security Update Rollup 9.1 for Windows Azure Pack - https://support.microsoft.com/en-us/kb/3146301  
 
 # Known Issues
 ## Issue 1: KBs fail to install on DPM instances.  
