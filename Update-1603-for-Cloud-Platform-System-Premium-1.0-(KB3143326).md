@@ -34,7 +34,15 @@ The highly available VMM role Rack_Prefix-HA-VMM clustered role has two nodes, R
 4. Determine the passive VMM node. To do this, open a Windows PowerShell ISE session and run the following script, where is your stamp prefix:
  
 	```
-    $VmmServerName = "-HA-VMM" $vmmServer = Get-SCVMMServer -ComputerName $VmmServerName $activeNode = $vmmServer.ActiveVMMNode $passiveNodes = @() $vmmServer.FailoverVMMNodes | ForEach- Object { if($.ToLower() -ne $activeNode.ToLower()){ $passiveNodes += $ } } $passiveNodes
+$prefix = $ENV:COMPUTERNAME.split('-')[0]
+$VmmServerName = "$prefix-HA-VMM" 
+$vmmServer = Get-SCVMMServer -ComputerName $VmmServerName 
+$activeNode = $vmmServer.ActiveVMMNode 
+$passiveNodes = @() 
+$vmmServer.FailoverVMMNodes | ForEach-Object { if($_.ToLower() -ne $activeNode.ToLower()){ $passiveNodes += $_ } } 
+Write-Host "Active Node: $activeNode" -ForegroundColor Green
+Write-Host "Passive Node: $passiveNodes" -ForegroundColor Green 
+
 	```
 
 	This script returns the server name of the passive VMM node. (In our example, we will assume that initially, Node2 is the passive node.) 
