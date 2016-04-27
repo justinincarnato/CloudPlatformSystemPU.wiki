@@ -1,3 +1,6 @@
+ALWAYS REFER TO THE OFFICAL KB https://support.microsoft.com/en-us/kb/3143326 
+
+
 # Summary
 
 Update 1603 for Cloud Platform System (CPS) 1.0 Premium includes updates for Windows Server 2012 R2, System Center 2012 R2 and Windows Azure Pack, in addition to functionality that allows you to run a Health Check on the stamp before you do an update. The list of updates is included at the bottom of the article.  Additionally, there is new functionality that will allow you to run a compliance scan to ensure updates are installed successfully.  
