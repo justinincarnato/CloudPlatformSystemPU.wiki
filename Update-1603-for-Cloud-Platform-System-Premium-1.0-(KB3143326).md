@@ -218,7 +218,7 @@ To update the network switch firmware, follow the steps in the "Update F5 load b
 - Update Rollup 9 for System Center 2012 R2 Operations Manager - https://support.microsoft.com/en-us/kb/3129774  
 - Update Rollup 9 for System Center 2012 R2 Orchestrator - Service Provider Foundation - https://support.microsoft.com/en-us/kb/3133705  
 - Update Rollup 9 for System Center 2012 R2 Virtual Machine Manager - https://support.microsoft.com/en-us/kb/3129784  
-Security Update Rollup 9.1 for Windows Azure Pack - https://support.microsoft.com/en-us/kb/3146301  
+- Security Update Rollup 9.1 for Windows Azure Pack - https://support.microsoft.com/en-us/kb/3146301  
 
 # Hardware Updates
 Firmware and driver updates have been incorporated in the Microsoft Patch and Update Framework (P&U) for this release. As part of the P&U process, every node is updated to have the most current, tested version of firmware or drivers to help ensure optimal system performance. 
