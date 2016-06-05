@@ -254,10 +254,10 @@ Node|Update|
 Storage|Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\spaceport\Parameters" -Name ResetInterval -Type DWord -Value 20000  
 Storage|Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\spaceport\Parameters" -Name ResetUnresponsiveTimeout -Type DWord -Value 10000
 
-## Troubleshooting
+## Using P&U to target specific subsystems
 To invoke P&U and either include or exclude specific subsystems, perform the following using one of the examples below.  
 
-To update the "SCOM" subsystem, you would pass (below).  Note "PU" is always required.
+To update the "SCOM" subsystem only, you would pass (below).  Note "PU" is always required.
 ```
 .\Invoke-PURun.ps1 -IncludeSubsystems @("PU", "SCOM") –PUCredential $credential
 ```
