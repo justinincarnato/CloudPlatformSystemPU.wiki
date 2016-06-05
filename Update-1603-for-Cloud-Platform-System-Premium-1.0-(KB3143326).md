@@ -258,8 +258,10 @@ Storage|Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\spacepor
 To invoke P&U and either include or exclude specific subsystems, perform the following using one of the examples below.  
 
 To update the "SCOM" subsystem, you would pass (below).  Note "PU" is always required.
-
+'''
 .\Invoke-PURun.ps1 -IncludeSubsystems @("PU", "SCOM") –PUCredential $credential
-
+'''
 To exclude the "SCOM" subsystem on an update run, you would pass (below).  Note "PU" is not required for exclude.
+'''
 .\Invoke-PURun.ps1 -excludeSubsystems @("SCOM") –PUCredential $credential
+'''
